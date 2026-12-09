@@ -1,0 +1,193 @@
+/* Bilirkişi Baki: Dijital Kadı - Özel Stiller ve Animasyonlar */
+
+:root {
+  --court-gold: #e6b800;
+  --court-gold-light: #fef08a;
+  --court-crimson: #991b1b;
+  --court-navy: #0f172a;
+  --parchment: #faf8f2;
+  --parchment-border: #d4c7b5;
+}
+
+/* Tokmak Sallanma & Vuruş Animasyonu */
+@keyframes gavelStrike {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+  30% {
+    transform: rotate(-45deg) translateY(-15px);
+  }
+  70% {
+    transform: rotate(20deg) translateY(10px);
+  }
+  85% {
+    transform: rotate(-10deg) translateY(-2px);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+.animate-gavel {
+  transform-origin: 80% 80%;
+  animation: gavelStrike 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Ekran Sarsıntı Efekti (Tokmak Vurunca) */
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 3px); }
+  40% { transform: translate(4px, -3px); }
+  60% { transform: translate(-2px, 2px); }
+  80% { transform: translate(2px, -1px); }
+}
+
+.shake-screen {
+  animation: screenShake 0.3s ease-in-out;
+}
+
+/* Resmi Mühür Basılma Animasyonu */
+@keyframes stampSlam {
+  0% {
+    transform: scale(2.5) rotate(-25deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.9) rotate(-10deg);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(1.05) rotate(-12deg);
+  }
+  100% {
+    transform: scale(1) rotate(-12deg);
+    opacity: 0.95;
+  }
+}
+
+.animate-stamp {
+  animation: stampSlam 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
+}
+
+/* Adalet Terazisi Sallanması */
+@keyframes scaleBalance {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-8deg);
+  }
+  70% {
+    transform: rotate(8deg);
+  }
+}
+
+.animate-scale {
+  transform-origin: 50% 20%;
+  animation: scaleBalance 4s ease-in-out infinite;
+}
+
+/* Resmi Evrak (Parchment) Dokusu */
+.court-paper {
+  background-color: #fdfbf7;
+  background-image: 
+    radial-gradient(#e5dec9 0.75px, transparent 0.75px),
+    radial-gradient(#e5dec9 0.75px, #fdfbf7 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+}
+
+/* Daktilo Karakter Yanıp Sönmesi */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 0.8s infinite;
+}
+
+/* Nabız Işıltısı */
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(230, 184, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(230, 184, 0, 0.5);
+  }
+}
+
+.pulse-gold {
+  animation: goldPulse 2.5s infinite;
+}
+
+/* Mobil Çerçeve ve Scrollbar Özelleştirme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 140, 60, 0.4);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 140, 60, 0.7);
+}
+
+/* Font Sınıfları */
+.font-serif-court {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+}
+
+.font-typewriter {
+  font-family: 'Courier Prime', 'Courier New', monospace;
+}
+
+/* Adım Geçiş Animasyonu */
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-fade-in {
+  animation: stepFadeIn 0.28s ease-out;
+}
+
+/* Toast Bildirim Animasyonu */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-item {
+  animation: toastIn 0.22s ease-out;
+}
+
+/* Hareket hassasiyeti olan kullanıcılar için animasyonları azalt */
+@media (prefers-reduced-motion: reduce) {
+  .animate-gavel,
+  .shake-screen,
+  .animate-stamp,
+  .animate-scale,
+  .pulse-gold,
+  .step-fade-in,
+  .toast-item {
+    animation: none !important;
+  }
+}

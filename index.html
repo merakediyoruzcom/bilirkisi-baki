@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilirkişi Baki: Dijital Kadı — Sosyal Tartışma Çözücü</title>
+  <meta name="description" content="Arkadaş ortamındaki iddialaşmalar ve çiftler arasındaki 'kim haklı?' kavgaları için tarafsız, esprili dijital hakem. Çapraz sorgu, fallacy radarı ve mühürlü karar tutanağı!">
+  <meta name="theme-color" content="#030712">
+  <link rel="canonical" href="https://merakediyoruzcom.github.io/bilirkisi-baki/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Open Graph / WhatsApp / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Bilirkişi Baki: Dijital Kadı">
+  <meta property="og:title" content="Bilirkişi Baki: Dijital Kadı — Sosyal Tartışma Çözücü">
+  <meta property="og:description" content="Gereği düşünüldü evladım, uzatmayın çay soğuyor. Çiftler ve arkadaşlar arası tartışmalarda tarafsız dijital hakem ve mühürlü karar tutanağı!">
+  <meta property="og:url" content="https://merakediyoruzcom.github.io/bilirkisi-baki/">
+  <meta property="og:image" content="https://merakediyoruzcom.github.io/bilirkisi-baki/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bilirkişi Baki: Dijital Kadı — Sosyal Tartışma Çözücü">
+  <meta name="twitter:description" content="Gereği düşünüldü evladım, uzatmayın çay soğuyor. Çapraz sorgu, fallacy radarı ve mühürlü mahkeme kararı!">
+  <meta name="twitter:image" content="https://merakediyoruzcom.github.io/bilirkisi-baki/og-image.png">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            court: {
+              gold: '#e6b800',
+              crimson: '#991b1b',
+              navy: '#0b1329',
+              dark: '#030712',
+              card: '#111827',
+              border: '#1f2937'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  
+  <!-- Özel Stil & Animasyonlar -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased overflow-x-hidden selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Arka Plan Efekti -->
+  <div class="fixed inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:24px_24px]"></div>
+
+  <!-- Üst Navigasyon & Kontroller -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Adalet Terazisi İkonu -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-400 p-0.5 shadow-lg shadow-amber-500/20">
+          <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-amber-400 text-lg">
+            <i class="fas fa-balance-scale"></i>
+          </div>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-black tracking-wide font-serif-court flex items-center gap-2 text-amber-300">
+            BİLİRKİŞİ BAKİ
+            <span class="text-[10px] bg-red-900/80 text-red-200 border border-red-700/60 font-mono px-1.5 py-0.5 rounded tracking-normal">DİJİTAL KADI</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Sosyal Uyuşmazlıklar & Çiftler Tahkim Divanı</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Ses Efekti Butonu -->
+        <button id="sound-toggle-btn" aria-label="Tokmak sesini aç veya kapat" title="Tokmak Sesi Aç/Kapa" class="w-10 h-10 sm:w-9 sm:h-9 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-amber-400 text-sm transition">
+          <i class="fas fa-volume-up"></i>
+        </button>
+
+        <!-- Geçmiş Davalar Butonu -->
+        <button id="open-history-btn" aria-label="Dava arşivini aç" title="Dava Arşivi" class="w-10 h-10 sm:w-9 sm:h-9 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white text-sm transition">
+          <i class="fas fa-folder-open"></i>
+        </button>
+
+        <!-- Ayarlar (Gemini API) -->
+        <button id="open-settings-btn" aria-label="Yapay zeka ayarlarını aç" title="Yapay Zeka Ayarları" class="w-10 h-10 sm:w-9 sm:h-9 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white text-sm transition">
+          <i class="fas fa-cog"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana Uygulama Konteyneri -->
+  <main id="app-container" class="max-w-2xl mx-auto px-4 py-6 transition-all duration-300">
+    
+    <!-- BAKİ BEY KÜRSÜSÜ (Canlı Hakim Karakteri) -->
+    <section class="bg-gradient-to-b from-slate-900 to-slate-900/90 border border-amber-900/50 rounded-2xl p-4 sm:p-5 shadow-2xl relative overflow-hidden mb-6 pulse-gold">
+      <!-- Arka Plan Işık -->
+      <div class="absolute -right-10 -top-10 w-44 h-44 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="flex items-start gap-4">
+        <!-- Hakim Baki Bey Portresi / Avatarı -->
+        <div class="relative shrink-0">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-tr from-amber-700 via-amber-600 to-amber-400 p-0.5 shadow-xl">
+            <!-- Hakim Avatar SVG İllüstrasyonu -->
+            <div id="judge-avatar" class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center overflow-hidden relative">
+              <svg viewBox="0 0 100 100" class="w-full h-full text-amber-200">
+                <!-- Hakim Cübbesi (Kırmızı yakalı siyah cübbe) -->
+                <path d="M15 95 L30 55 L70 55 L85 95 Z" fill="#18181b" />
+                <path d="M42 55 L50 78 L58 55 Z" fill="#991b1b" stroke="#e6b800" stroke-width="1" />
+                <line x1="50" y1="78" x2="50" y2="95" stroke="#e6b800" stroke-width="1.5" />
+                <!-- Boyun & Kafa -->
+                <ellipse cx="50" cy="50" rx="9" ry="8" fill="#fcd34d" />
+                <circle cx="50" cy="40" r="18" fill="#fed7aa" />
+                <!-- Beyaz Saçlar / Peruk & Kaşlar -->
+                <path d="M30 40 C30 22 70 22 70 40 C70 30 30 30 30 40 Z" fill="#e2e8f0" />
+                <!-- Karizmatik Bıyık -->
+                <path d="M40 47 C45 44 48 48 50 46 C52 48 55 44 60 47 C57 52 43 52 40 47 Z" fill="#cbd5e1" />
+                <!-- Hakim Gözlüğü (Kalın çerçeveli) -->
+                <circle cx="43" cy="38" r="5.5" fill="none" stroke="#e6b800" stroke-width="1.8" />
+                <circle cx="57" cy="38" r="5.5" fill="none" stroke="#e6b800" stroke-width="1.8" />
+                <line x1="48.5" y1="38" x2="51.5" y2="38" stroke="#e6b800" stroke-width="2" />
+                <!-- Gözler -->
+                <circle cx="43" cy="38" r="2" fill="#0f172a" />
+                <circle cx="57" cy="38" r="2" fill="#0f172a" />
+                <!-- Çatık Hakim Kaşları -->
+                <line x1="38" y1="30" x2="47" y2="33" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+                <line x1="62" y1="30" x2="53" y2="33" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+          <!-- Tokmak Vur Rozeti -->
+          <button id="gavel-interactive-btn" title="Kürsüye Tokmak Vur!" class="absolute -bottom-2 -right-2 bg-gradient-to-r from-red-700 to-amber-600 hover:from-red-600 hover:to-amber-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs shadow-lg border border-amber-300 transition-transform active:scale-90">
+            <i id="gavel-icon" class="fas fa-gavel"></i>
+          </button>
+        </div>
+
+        <!-- Baki Bey'in Replik Balonu -->
+        <div class="flex-1">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5 font-mono">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              Emekli Ağır Ceza Reisi Baki Bey
+            </span>
+            <span class="text-[10px] text-slate-400 font-mono">35 Yıllık Tecrübe</span>
+          </div>
+
+          <!-- Konuşma Kutusu -->
+          <div class="relative bg-slate-950/90 border border-slate-700/80 rounded-xl p-3 sm:p-3.5 shadow-inner">
+            <p id="judge-quote" class="text-xs sm:text-sm text-amber-100 font-medium leading-relaxed italic">
+              "Evlatlarım hoş geldiniz. Anlatın bakalım, bu sefer kim kimi delirtmiş? Kim 'fark etmez' deyip 2 saat trip atmış, kim bulaşıkları 'suda yumuşuyor' diye çürütmüş? Zabıt katibi hazır, başlayın!"
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADIM GÖSTERGESİ (STEPPER) -->
+    <nav class="grid grid-cols-4 gap-2 mb-6" aria-label="Aşamalar">
+      <div class="step-indicator flex flex-col items-center text-center text-amber-400 font-bold transition">
+        <span class="step-badge w-7 h-7 rounded-full bg-amber-500 text-slate-900 ring-2 ring-amber-300 flex items-center justify-center text-xs font-bold mb-1">1</span>
+        <span class="text-[11px]">Dava Aç</span>
+      </div>
+      <div class="step-indicator flex flex-col items-center text-center text-slate-400 transition">
+        <span class="step-badge w-7 h-7 rounded-full bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold mb-1">2</span>
+        <span class="text-[11px]">Savunma</span>
+      </div>
+      <div class="step-indicator flex flex-col items-center text-center text-slate-400 transition">
+        <span class="step-badge w-7 h-7 rounded-full bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold mb-1">3</span>
+        <span class="text-[11px]">Çapraz Sorgu</span>
+      </div>
+      <div class="step-indicator flex flex-col items-center text-center text-slate-400 transition">
+        <span class="step-badge w-7 h-7 rounded-full bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold mb-1">4</span>
+        <span class="text-[11px]">Hüküm</span>
+      </div>
+    </nav>
+
+    <!-- 1. ADIM: DAVA AÇ (Kayıt Kabul) -->
+    <section id="step-1-view" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
+      <div class="border-b border-slate-800 pb-3">
+        <h2 class="text-base font-bold text-amber-300 flex items-center gap-2">
+          <i class="fas fa-file-signature text-amber-400"></i>
+          Dava Dosyası Açılışı (Kayıt Kabul)
+        </h2>
+        <p class="text-xs text-slate-400 mt-1">Uyuşmazlık mevzuunu ve tarafların kimliklerini zabıtlara geçiriniz.</p>
+      </div>
+
+      <!-- Hazır Popüler Dava Şablonları -->
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-2">Hızlı Hazır Dava Seç (Örnek Vakalar):</label>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-case-index="0" class="sample-case-btn text-[11px] bg-slate-800 hover:bg-slate-700 text-amber-300/90 border border-amber-900/40 rounded-lg px-2.5 py-1.5 transition flex items-center gap-1.5">
+            <i class="fas fa-soap text-amber-400"></i> Bulaşık Krizi
+          </button>
+          <button type="button" data-case-index="1" class="sample-case-btn text-[11px] bg-slate-800 hover:bg-slate-700 text-amber-300/90 border border-amber-900/40 rounded-lg px-2.5 py-1.5 transition flex items-center gap-1.5">
+            <i class="fas fa-tv text-amber-400"></i> Film Seçememe
+          </button>
+          <button type="button" data-case-index="2" class="sample-case-btn text-[11px] bg-slate-800 hover:bg-slate-700 text-amber-300/90 border border-amber-900/40 rounded-lg px-2.5 py-1.5 transition flex items-center gap-1.5">
+            <i class="fab fa-whatsapp text-emerald-400"></i> Mavi Tik / Görüldü
+          </button>
+          <button type="button" data-case-index="3" class="sample-case-btn text-[11px] bg-slate-800 hover:bg-slate-700 text-amber-300/90 border border-amber-900/40 rounded-lg px-2.5 py-1.5 transition flex items-center gap-1.5">
+            <i class="fas fa-credit-card text-sky-400"></i> Hesap Unutma
+          </button>
+        </div>
+      </div>
+
+      <!-- Dava Konusu Girişi -->
+      <div>
+        <label for="topic-input" class="block text-xs font-semibold text-slate-300 mb-1">
+          Dava Mevzuu / İddia Konusu <span class="text-red-400">*</span>
+        </label>
+        <input type="text" id="topic-input" placeholder="Örn: 'Fark etmez' dedikten sonra her restorana burun kıvırma davası" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500 transition">
+      </div>
+
+      <!-- Taraflar (Davacı & Davalı) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="bg-slate-950/60 border border-slate-800 p-3.5 rounded-xl">
+          <label for="plaintiff-input" class="block text-xs font-bold text-emerald-400 mb-1 flex items-center gap-1.5">
+            <i class="fas fa-user-shield"></i>
+            Davacı (Müşteki - Şikayetçi Taraf)
+          </label>
+          <input type="text" id="plaintiff-input" placeholder="Örn: Merve (Sabırlı Taraf)" value="Merve" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+        </div>
+
+        <div class="bg-slate-950/60 border border-slate-800 p-3.5 rounded-xl">
+          <label for="defendant-input" class="block text-xs font-bold text-red-400 mb-1 flex items-center gap-1.5">
+            <i class="fas fa-user-ninja"></i>
+            Davalı (Sanık - İddia Edilen Taraf)
+          </label>
+          <input type="text" id="defendant-input" placeholder="Örn: Ahmet (Kaytaran Taraf)" value="Ahmet" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-red-500 transition">
+        </div>
+      </div>
+
+      <!-- İlerle Butonu -->
+      <button id="btn-goto-step-2" class="w-full bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 font-bold py-3 rounded-xl shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+        <span>Savunmaları Al & İddianameye Geç</span>
+        <i class="fas fa-arrow-right"></i>
+      </button>
+    </section>
+
+    <!-- 2. ADIM: SAVUNMA & DELİLLER -->
+    <section id="step-2-view" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
+      <div class="border-b border-slate-800 pb-3 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-amber-300 flex items-center gap-2">
+            <i class="fas fa-gavel text-amber-400"></i>
+            Layiha Teatisi & Savunmalar
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">İki taraf da kendi tezini döksün, Baki Bey delilleri tartsın.</p>
+        </div>
+        <button id="btn-back-step-1" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800">
+          <i class="fas fa-undo mr-1"></i> Geri
+        </button>
+      </div>
+
+      <!-- Davacının İddiası -->
+      <div class="space-y-1.5">
+        <label class="block text-xs font-bold text-emerald-400 flex items-center justify-between">
+          <span><i class="fas fa-quote-left mr-1"></i> Davacı İddianamesi (<span id="plaintiff-name-label">Merve</span>):</span>
+          <span class="text-[11px] text-slate-400 font-normal">Tavır: Mağdur & Haklı</span>
+        </label>
+        <textarea id="plaintiff-arg" rows="3" placeholder="Hakim Bey, olay aynen şöyle cereyan etti... Ben üzerime düşeni yaptım ama o yine..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition"></textarea>
+      </div>
+
+      <!-- Davalının Savunması -->
+      <div class="space-y-1.5">
+        <label class="block text-xs font-bold text-red-400 flex items-center justify-between">
+          <span><i class="fas fa-shield-alt mr-1"></i> Davalı Karşı Savunması (<span id="defendant-name-label">Ahmet</span>):</span>
+          <span class="text-[11px] text-slate-400 font-normal">Tavır: Pişkin & İnkar</span>
+        </label>
+        <textarea id="defendant-arg" rows="3" placeholder="Baki Bey, olayı tamamen çarpıtıyor! Benim durumum şöyleydi, aslında tam yapacaktım ki..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-red-500 transition"></textarea>
+      </div>
+
+      <!-- Ek Deliller & Kanıtlar -->
+      <div class="space-y-1.5">
+        <label for="evidence-input" class="block text-xs font-semibold text-slate-300">
+          <i class="fas fa-camera-retro mr-1 text-amber-400"></i> Somut Delil / Şahit Beyanı / WhatsApp Alıntısı (Opsiyonel):
+        </label>
+        <input type="text" id="evidence-input" placeholder="Örn: WhatsApp ekran görüntüsü: 14:15 mavi tik, 18:00 cevap." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500 transition">
+      </div>
+
+      <!-- Hakim Huzuruna Çık Butonu -->
+      <button id="btn-goto-step-3" class="w-full bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 font-bold py-3 rounded-xl shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+        <i class="fas fa-search-plus"></i>
+        <span>Hakim Baki Bey'in Çapraz Sorgusuna Çık</span>
+      </button>
+    </section>
+
+    <!-- 3. ADIM: ÇAPRAZ SORGU (Hakim Baki Bey Divanı) -->
+    <section id="step-3-view" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
+      <div class="border-b border-slate-800 pb-3 flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-amber-300 flex items-center gap-2">
+            <i class="fas fa-balance-scale-right text-amber-400"></i>
+            Çapraz Sorgu & İtiraf Kürsüsü
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Hakim Baki Bey tutarsızlıkları yakaladı! Sorulara doğru cevap verin, tutanaklara geçiyor.</p>
+        </div>
+        <button id="btn-back-step-2" type="button" class="shrink-0 text-xs text-slate-400 hover:text-white px-2.5 py-1.5 rounded-lg bg-slate-800 transition">
+          <i class="fas fa-undo mr-1"></i> Geri
+        </button>
+      </div>
+
+      <!-- Yükleniyor Göstergesi -->
+      <div id="cross-loading" class="py-12 flex flex-col items-center justify-center space-y-3">
+        <div class="w-12 h-12 border-4 border-amber-500/30 border-t-amber-400 rounded-full animate-spin"></div>
+        <p class="text-xs text-amber-200 font-mono animate-pulse">Baki Bey gözlüğünü taktı, savunmaları didik didik ediyor...</p>
+      </div>
+
+      <!-- Sorgu İçeriği -->
+      <div id="cross-content" class="hidden space-y-5">
+        <!-- Davacıya Soru -->
+        <div class="bg-slate-950/80 border border-emerald-900/60 rounded-xl p-4 space-y-3">
+          <div class="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wide">
+            <i class="fas fa-user-check"></i>
+            <span id="cross-plaintiff-title">Davacıya Soru:</span>
+          </div>
+          <p id="cross-plaintiff-question" class="text-sm text-amber-100 font-medium italic">
+            "Kızım sen 'fark etmez' dedin mi demedin mi? Kayıtlara geçsin!"
+          </p>
+          <div id="cross-plaintiff-options" class="space-y-2">
+            <!-- Dinamik Şıklar Gelecek -->
+          </div>
+        </div>
+
+        <!-- Davalıya Soru -->
+        <div class="bg-slate-950/80 border border-red-900/60 rounded-xl p-4 space-y-3">
+          <div class="flex items-center gap-2 text-red-400 font-bold text-xs uppercase tracking-wide">
+            <i class="fas fa-user-times"></i>
+            <span id="cross-defendant-title">Davalıya Soru:</span>
+          </div>
+          <p id="cross-defendant-question" class="text-sm text-amber-100 font-medium italic">
+            "Sanık! Bak gözlerimin içine... O 'birazdan yapıyorum' derken televizyondan gözünü ayırmadın değil mi?"
+          </p>
+          <div id="cross-defendant-options" class="space-y-2">
+            <!-- Dinamik Şıklar Gelecek -->
+          </div>
+        </div>
+
+        <!-- Karar Odasına Geç Butonu -->
+        <button id="btn-goto-step-4" class="w-full bg-gradient-to-r from-red-700 via-amber-600 to-amber-500 hover:from-red-600 hover:to-amber-400 text-white font-bold py-3.5 rounded-xl shadow-xl shadow-red-900/30 flex items-center justify-center gap-2 transition active:scale-[0.99]">
+          <i class="fas fa-gavel text-amber-300"></i>
+          <span>GEREĞİ DÜŞÜNÜLSÜN — HÜKMÜ AÇIKLA</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. ADIM: HÜKÜM & RESMİ MAHKEME KARARI -->
+    <section id="step-4-view" class="hidden space-y-6">
+      
+      <!-- Yükleniyor Animasyonu -->
+      <div id="verdict-loading" class="bg-slate-900 border border-slate-800 rounded-2xl p-12 flex flex-col items-center justify-center space-y-4">
+        <div class="relative w-16 h-16">
+          <div class="absolute inset-0 border-4 border-red-500/20 border-t-red-500 rounded-full animate-spin"></div>
+          <div class="absolute inset-2 flex items-center justify-center text-amber-400 text-xl">
+            <i class="fas fa-gavel animate-gavel"></i>
+          </div>
+        </div>
+        <div class="text-center">
+          <h3 class="text-base font-bold text-amber-300 font-serif-court">GEREĞİ DÜŞÜNÜLÜYOR...</h3>
+          <p class="text-xs text-slate-400 mt-1">Tokmak kürsüye vuruluyor, vicdani kanaat oluşuyor...</p>
+        </div>
+      </div>
+
+      <!-- Karar İçeriği -->
+      <div id="verdict-content" class="hidden space-y-6">
+
+        <!-- ÖZET HÜKÜM KARTI -->
+        <div class="bg-slate-900 border border-amber-900/60 rounded-2xl p-5 shadow-2xl relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+            <span class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+              <i class="fas fa-stamp text-red-500"></i>
+              DOSYA NO: <span id="verdict-case-number" class="text-amber-400 font-bold">2026/412 E.</span>
+            </span>
+            <span class="text-[11px] bg-red-950 text-red-300 border border-red-800 px-2 py-0.5 rounded font-mono">
+              KESİN HÜKÜM
+            </span>
+          </div>
+
+          <!-- Haklılık Oranları Barı -->
+          <div class="space-y-2 mb-5">
+            <div class="flex justify-between text-xs font-bold">
+              <span id="verdict-plaintiff-badge" class="text-emerald-400">%65 HAKLI (Merve)</span>
+              <span id="verdict-defendant-badge" class="text-red-400">%35 HAKSIZ (Ahmet)</span>
+            </div>
+            <div class="w-full h-4 bg-slate-950 rounded-full overflow-hidden flex border border-slate-700 p-0.5">
+              <div id="verdict-bar-plaintiff" class="h-full bg-emerald-500 rounded-l-full transition-all duration-1000" style="width: 65%;"></div>
+              <div id="verdict-bar-defendant" class="h-full bg-red-500 rounded-r-full transition-all duration-1000" style="width: 35%;"></div>
+            </div>
+          </div>
+
+          <!-- Gerginlik & Trip Radarı -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+              <span class="text-[11px] text-slate-400 block mb-1">Davacının Trip Seviyesi</span>
+              <div class="flex items-center justify-between">
+                <span id="score-plaintiff-trip" class="text-lg font-black text-amber-400">%82</span>
+                <span id="badge-plaintiff-trip" class="text-[10px] bg-amber-950 text-amber-300 px-1.5 py-0.5 rounded">Yüksek Risk</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+                <div id="bar-plaintiff-trip" class="bg-amber-400 h-full transition-all duration-700" style="width: 82%;"></div>
+              </div>
+            </div>
+
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+              <span class="text-[11px] text-slate-400 block mb-1">Davalının Kaytarma Oranı</span>
+              <div class="flex items-center justify-between">
+                <span id="score-defendant-escape" class="text-lg font-black text-red-400">%94</span>
+                <span id="badge-defendant-escape" class="text-[10px] bg-red-950 text-red-300 px-1.5 py-0.5 rounded">Tescilli</span>
+              </div>
+              <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+                <div id="bar-defendant-escape" class="bg-red-500 h-full transition-all duration-700" style="width: 94%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tespit Edilen Safsatalar (Fallacy Radar) -->
+          <div class="mb-5">
+            <span class="text-xs font-bold text-slate-300 block mb-2 flex items-center gap-1.5">
+              <i class="fas fa-bullseye text-red-400"></i>
+              Tespit Edilen Mantık Hataları (Fallacy Radar):
+            </span>
+            <div id="verdict-fallacies-box" class="space-y-2">
+              <!-- Dinamik Mantık Hataları Gelecek -->
+            </div>
+          </div>
+
+          <!-- Baki Bey'in Sivri Nasihati -->
+          <div class="bg-amber-950/20 border border-amber-800/40 rounded-xl p-4 mb-5 text-left">
+            <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+              <i class="fas fa-quote-left"></i>
+              Hakim Baki Bey'in Mahalle Nasihati
+            </h4>
+            <p id="verdict-baki-advice" class="text-xs sm:text-sm text-amber-100 italic leading-relaxed">
+              "Bakın evlatlarım... Biriniz gurur yapıyor, öbürünüz kaytarıyor..."
+            </p>
+          </div>
+
+          <!-- Sosyal Yaptırım & Ceza -->
+          <div class="bg-gradient-to-r from-red-950/60 to-slate-900 border-2 border-red-800/80 rounded-xl p-4 text-left">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-black text-red-400 uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fas fa-exclamation-circle text-red-500"></i>
+                HÜKÜM & CAYDIRICI CEZA
+              </span>
+              <span id="verdict-penalty-clause" class="text-[10px] text-red-300 font-mono">Madde 14</span>
+            </div>
+            <p id="verdict-penalty-text" class="text-sm font-bold text-white leading-snug">
+              Ahmet bu akşam çayı demleyecek ve fırından sıcak ekmek alacaktır.
+            </p>
+          </div>
+        </div>
+
+        <!-- RESMİ MAHKEME KARARI TUTANAĞI (GÖRSEL ÖNİZLEMESİ) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+              <i class="fas fa-file-contract text-amber-400"></i>
+              Resmi Gerekçeli Karar Tutanağı (Mühürlü Belge)
+            </h3>
+            <span class="text-[11px] text-slate-400">Yüksek Çözünürlüklü Belge</span>
+          </div>
+
+          <!-- Belge Görseli Çerçevesi -->
+          <div class="border-2 border-amber-800/60 rounded-2xl overflow-hidden shadow-2xl bg-[#faf8f2] p-1.5">
+            <img id="court-document-preview" alt="Bilirkişi Baki Mahkeme Kararı" class="w-full h-auto rounded-xl shadow-inner">
+          </div>
+
+          <!-- Eylemler (İndir, Paylaş, Yeni Dava) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+            <!-- İndir Butonu -->
+            <button id="btn-download-doc" class="bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-slate-950 font-bold py-3 rounded-xl shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 text-xs transition active:scale-95">
+              <i class="fas fa-download"></i>
+              <span>Kararı İndir (PNG)</span>
+            </button>
+
+            <!-- WhatsApp Paylaş -->
+            <button id="btn-share-whatsapp" class="bg-[#25D366] hover:bg-[#20ba59] text-white font-bold py-3 rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs transition active:scale-95">
+              <i class="fab fa-whatsapp text-sm"></i>
+              <span>WhatsApp'ta Paylaş</span>
+            </button>
+
+            <!-- Kopyala -->
+            <button id="btn-copy-verdict" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-3 rounded-xl border border-slate-700 flex items-center justify-center gap-2 text-xs transition active:scale-95">
+              <i class="fas fa-copy"></i>
+              <span>Metni Kopyala</span>
+            </button>
+          </div>
+
+          <!-- Yeni Dava Aç -->
+          <button id="btn-new-case" class="w-full mt-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-400 font-bold py-3 rounded-xl flex items-center justify-center gap-2 text-xs transition">
+            <i class="fas fa-redo"></i>
+            <span>Yeni Bir Dava Aç</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GEÇMİŞ DAVALAR MODALI -->
+  <div id="history-modal" role="dialog" aria-modal="true" aria-label="Dava Arşivi" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-amber-300 text-sm flex items-center gap-2">
+          <i class="fas fa-archive"></i>
+          Dava Arşivi & Sabıka Kayıtları
+        </h3>
+        <div class="flex items-center gap-2">
+          <button id="clear-history-btn" type="button" title="Arşivi Temizle" class="text-[11px] text-red-400 hover:text-red-300 px-2 py-1 rounded bg-red-950/40 border border-red-900/50 transition">
+            Temizle
+          </button>
+          <button id="close-history-btn" type="button" aria-label="Kapat" class="text-slate-400 hover:text-white text-sm p-1">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="history-list-container" class="max-h-80 overflow-y-auto space-y-2 pr-1">
+        <!-- Dinamik geçmiş listesi -->
+      </div>
+    </div>
+  </div>
+
+  <!-- AYARLAR MODALI (GEMINI API) -->
+  <div id="settings-modal" role="dialog" aria-modal="true" aria-label="Yapay Zeka Ayarları" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-amber-300 text-sm flex items-center gap-2">
+          <i class="fas fa-robot"></i>
+          Baki Bey Yapay Zeka Ayarları
+        </h3>
+        <button id="close-settings-btn" type="button" aria-label="Kapat" class="text-slate-400 hover:text-white text-sm p-1">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Uygulama varsayılan olarak dahili zengin Türkçe Baki Bey analiz motoruyla %100 çevrimdışı ve ücretsiz çalışır.
+          İsterseniz Google AI Studio'dan aldığınız <strong>Gemini API Anahtarını</strong> ekleyerek Baki Bey'in yaratıcı üretkenliğini daha da artırabilirsiniz.
+        </p>
+
+        <div>
+          <label for="api-key-input" class="block text-xs font-semibold text-slate-300 mb-1">
+            Gemini API Anahtarı (Opsiyonel):
+          </label>
+          <input type="password" id="api-key-input" placeholder="AIzaSy..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500">
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+        <button id="save-settings-btn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition">
+          Kaydet
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirim Alanı -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Alt Bilgi -->
+  <footer class="max-w-4xl mx-auto px-4 py-8 text-center text-xs text-slate-500">
+    <p>Bilirkişi Baki: Dijital Kadı © 2026 — Arkadaş ve çift uyuşmazlıkları için gayriresmi tahkim divanı.</p>
+    <p class="text-[11px] text-slate-600 mt-1">"Gereği düşünüldü evladım, uzatmayın çay soğuyor."</p>
+  </footer>
+
+  <!-- Betikler -->
+  <script src="audio.js"></script>
+  <script src="court-card.js"></script>
+  <script src="baki-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
